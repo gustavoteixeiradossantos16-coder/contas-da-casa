@@ -54,7 +54,7 @@ fun OnboardingScreen() {
 
     fun finish() = Settings.update { it.copy(onboarded = true) }
 
-    Box(Modifier.fillMaxSize().background(GreenDark)) {
+    Box(Modifier.fillMaxSize().background(androidx.compose.ui.graphics.Brush.linearGradient(listOf(androidx.compose.ui.graphics.Color(0xFF2E9E62), androidx.compose.ui.graphics.Color(0xFF1F7A4D), androidx.compose.ui.graphics.Color(0xFF0F3D23))))) {
         Column(
             Modifier.fillMaxSize().safeDrawingPadding().imePadding()
                 .verticalScroll(rememberScrollState()).padding(24.dp),
@@ -96,7 +96,7 @@ fun OnboardingScreen() {
                             },
                             enabled = name.isNotBlank(),
                             modifier = Modifier.fillMaxWidth().height(48.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = Green),
+                            colors = ButtonDefaults.buttonColors(containerColor = Green, contentColor = LocalAppColors.current.onBrand),
                         ) { Text("Continuar") }
                     }
                     1 -> {
@@ -113,7 +113,7 @@ fun OnboardingScreen() {
                         Spacer(Modifier.height(8.dp))
                         Text("Este é o código da sua casa. No outro celular, instale o app e escolha \"Já tenho um código\".")
                         Spacer(Modifier.height(12.dp))
-                        Text(code, fontSize = 28.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace, color = GreenDark)
+                        Text(code, fontSize = 28.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace, color = LocalAppColors.current.brandText)
                         Spacer(Modifier.height(12.dp))
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             OutlinedButton(onClick = { copyToClipboard(context, code, "Código") }) {
@@ -127,7 +127,7 @@ fun OnboardingScreen() {
                         Button(
                             onClick = { finish() },
                             modifier = Modifier.fillMaxWidth().height(48.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = Green),
+                            colors = ButtonDefaults.buttonColors(containerColor = Green, contentColor = LocalAppColors.current.onBrand),
                         ) { Text("Começar") }
                         Text("O código fica guardado em Ajustes.", fontSize = 12.sp, color = Gray,
                             modifier = Modifier.align(Alignment.CenterHorizontally))

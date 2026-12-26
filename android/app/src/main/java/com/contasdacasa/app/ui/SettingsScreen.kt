@@ -80,13 +80,8 @@ fun SettingsScreen() {
     var newPerson by remember { mutableStateOf("") }
 
     Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text("Ajustes", fontWeight = FontWeight.Bold) },
-                actions = { SyncIndicator() },
-                colors = greenBarColors(),
-            )
-        },
+        containerColor = LocalAppColors.current.bg,
+        topBar = { PageHeader("Ajustes") { SyncIndicator() } },
         contentWindowInsets = NoInsets,
     ) { pad ->
         Column(
@@ -98,7 +93,7 @@ fun SettingsScreen() {
                 val code = prefs.householdCode
                 if (code != null) {
                     Text("Código da casa", color = Gray, fontSize = 13.sp)
-                    Text(code, fontSize = 26.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace, color = GreenDark)
+                    Text(code, fontSize = 26.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace, color = LocalAppColors.current.brandText)
                     Spacer(Modifier.height(8.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         OutlinedButton(onClick = { copyToClipboard(context, code, "Código") }) {
@@ -120,7 +115,7 @@ fun SettingsScreen() {
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Button(
                             onClick = { SyncScheduler.syncSoon(context) },
-                            colors = ButtonDefaults.buttonColors(containerColor = Green),
+                            colors = ButtonDefaults.buttonColors(containerColor = Green, contentColor = LocalAppColors.current.onBrand),
                             enabled = !status.running,
                         ) { Text("Sincronizar agora") }
                         TextButton(onClick = { confirmLeave = true }) { Text("Desconectar", color = Red) }
@@ -299,7 +294,7 @@ fun HouseholdSetup(onFinished: (createdCode: String?) -> Unit, allowSkip: Boolea
         Button(
             onClick = { run { SyncManager.createHousehold(context) } },
             enabled = !loading, modifier = Modifier.fillMaxWidth().height(48.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = Green),
+            colors = ButtonDefaults.buttonColors(containerColor = Green, contentColor = LocalAppColors.current.onBrand),
         ) { Text("Criar código da casa (primeiro celular)") }
         Spacer(Modifier.height(8.dp))
         OutlinedButton(
@@ -321,7 +316,7 @@ fun HouseholdSetup(onFinished: (createdCode: String?) -> Unit, allowSkip: Boolea
             Button(
                 onClick = { run { SyncManager.joinHousehold(context, code); null } },
                 enabled = !loading && code.count { it.isLetterOrDigit() } == 12,
-                colors = ButtonDefaults.buttonColors(containerColor = Green),
+                colors = ButtonDefaults.buttonColors(containerColor = Green, contentColor = LocalAppColors.current.onBrand),
             ) { Text("Entrar") }
             TextButton(onClick = { joining = false; error = null }, enabled = !loading) { Text("Voltar") }
         }

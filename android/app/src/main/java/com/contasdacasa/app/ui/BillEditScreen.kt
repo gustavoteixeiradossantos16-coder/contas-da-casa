@@ -258,7 +258,7 @@ fun BillEditScreen(billId: String?, defaultMonth: YearMonth, onDone: () -> Unit)
             Button(
                 onClick = ::save,
                 modifier = Modifier.fillMaxWidth().height(52.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = Green),
+                colors = ButtonDefaults.buttonColors(containerColor = Green, contentColor = LocalAppColors.current.onBrand),
             ) { Text("Salvar", fontWeight = FontWeight.Bold) }
             Spacer(Modifier.height(24.dp))
         }

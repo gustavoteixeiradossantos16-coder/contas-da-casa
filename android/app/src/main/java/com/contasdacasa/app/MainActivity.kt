@@ -5,7 +5,6 @@ import android.app.Application
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
-import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -66,7 +65,7 @@ class MainActivity : ComponentActivity() {
         }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT))
+        enableEdgeToEdge() // ícones da barra de status seguem o tema (claro/escuro)
         super.onCreate(savedInstanceState)
         if (Build.VERSION.SDK_INT >= 33 && !Notifier.canNotify(this)) {
             askNotifications.launch(Manifest.permission.POST_NOTIFICATIONS)
@@ -108,14 +107,18 @@ private fun AppRoot() {
 
     Scaffold(
         bottomBar = {
-            NavigationBar {
+            NavigationBar(containerColor = com.contasdacasa.app.ui.LocalAppColors.current.surface) {
                 Tab.entries.forEach { t ->
                     NavigationBarItem(
                         selected = tab == t,
                         onClick = { tab = t },
                         icon = { Icon(t.icon, null) },
                         label = { Text(t.label) },
-                        colors = NavigationBarItemDefaults.colors(indicatorColor = GreenLight),
+                        colors = NavigationBarItemDefaults.colors(
+                            indicatorColor = GreenLight,
+                            selectedIconColor = com.contasdacasa.app.ui.LocalAppColors.current.brandText,
+                            selectedTextColor = com.contasdacasa.app.ui.LocalAppColors.current.brandText,
+                        ),
                     )
                 }
             }

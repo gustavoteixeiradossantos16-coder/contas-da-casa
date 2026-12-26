@@ -66,13 +66,8 @@ fun ChartsScreen(month: YearMonth, onMonthChange: (YearMonth) -> Unit) {
     var range by remember { mutableIntStateOf(6) }
 
     Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text("Gráficos", fontWeight = FontWeight.Bold) },
-                actions = { SyncIndicator() },
-                colors = greenBarColors(),
-            )
-        },
+        containerColor = LocalAppColors.current.bg,
+        topBar = { PageHeader("Gráficos") { SyncIndicator() } },
         contentWindowInsets = NoInsets,
     ) { pad ->
         Column(
@@ -112,7 +107,7 @@ fun ChartsScreen(month: YearMonth, onMonthChange: (YearMonth) -> Unit) {
                     .map { (c, l) -> c to l.sumOf { it.amount } }
                     .filter { it.second > 0 }
                     .sortedByDescending { it.second }
-                    .mapIndexed { i, (c, v) -> Slice(c, v, PALETTE[i % PALETTE.size]) }
+                    .map { (c, v) -> Slice(c, v, categoryStyle(c).color) }
                 if (slices.isEmpty()) {
                     EmptyChart()
                 } else {
